@@ -16,18 +16,17 @@ export async function initCommand(): Promise<void> {
   const answers = await inquirer.prompt([
     {
       type: 'input',
-      name: 'botId',
-      message: '请输入 Bot ID:',
-      default: existingConfig?.botId,
-      validate: (input) => input.length > 0 || 'Bot ID 不能为空',
+      name: 'corpId',
+      message: '请输入企业ID (corpid):',
+      default: existingConfig?.corpId,
+      validate: (input) => input.length > 0 || '企业ID不能为空',
     },
     {
-      type: 'password',
-      name: 'botSecret',
-      message: '请输入 Bot Secret:',
-      mask: '*',
-      default: existingConfig?.botSecret,
-      validate: (input) => input.length > 0 || 'Bot Secret 不能为空',
+      type: 'input',
+      name: 'corpSecret',
+      message: '请输入应用Secret:',
+      default: existingConfig?.corpSecret,
+      validate: (input) => input.length > 0 || 'Secret不能为空',
     },
     {
       type: 'input',
@@ -47,8 +46,8 @@ export async function initCommand(): Promise<void> {
 
   try {
     credentials.saveConfig({
-      botId: answers.botId,
-      botSecret: answers.botSecret,
+      corpId: answers.corpId,
+      corpSecret: answers.corpSecret,
       webhookKey: answers.webhookKey || undefined,
       defaultDocid: answers.defaultDocid || undefined,
     });

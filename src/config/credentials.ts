@@ -14,8 +14,8 @@ export class CredentialsManager {
     this.config = new ConfClass({
       projectName: 'wecom-smartsheet-cli-nodejs',
       schema: {
-        botId: { type: 'string' },
-        botSecret: { type: 'string' },
+        corpId: { type: 'string' },
+        corpSecret: { type: 'string' },
         webhookKey: { type: 'string' },
         defaultDocid: { type: 'string' },
       },
@@ -23,24 +23,24 @@ export class CredentialsManager {
   }
 
   getConfig(): WecomConfig | null {
-    const botId = this.config.get('botId');
-    const botSecret = this.config.get('botSecret');
+    const corpId = this.config.get('corpId');
+    const corpSecret = this.config.get('corpSecret');
 
-    if (!botId || !botSecret) {
+    if (!corpId || !corpSecret) {
       return null;
     }
 
     return {
-      botId,
-      botSecret,
+      corpId,
+      corpSecret,
       webhookKey: this.config.get('webhookKey'),
       defaultDocid: this.config.get('defaultDocid'),
     };
   }
 
   saveConfig(config: WecomConfig): void {
-    this.config.set('botId', config.botId);
-    this.config.set('botSecret', config.botSecret);
+    this.config.set('corpId', config.corpId);
+    this.config.set('corpSecret', config.corpSecret);
     if (config.webhookKey) {
       this.config.set('webhookKey', config.webhookKey);
     }

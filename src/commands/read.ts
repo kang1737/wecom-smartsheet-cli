@@ -34,7 +34,7 @@ export async function readCommand(docid: string | undefined, options: ReadOption
     process.exit(1);
   }
 
-  const api = new SmartsheetAPI(config.botId, config.botSecret);
+  const api = new SmartsheetAPI(config.corpId, config.corpSecret);
   const spinner = ora('正在读取文档...').start();
 
   try {

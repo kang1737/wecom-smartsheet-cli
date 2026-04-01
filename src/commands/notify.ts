@@ -37,7 +37,7 @@ export async function notifyCommand(docid: string | undefined, options: NotifyOp
     process.exit(1);
   }
 
-  const api = new SmartsheetAPI(config.botId, config.botSecret);
+  const api = new SmartsheetAPI(config.corpId, config.corpSecret);
   const webhookApi = new WebhookAPI(webhookKey);
   const spinner = ora('正在发送通知...').start();
 

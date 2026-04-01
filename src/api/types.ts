@@ -82,8 +82,8 @@ export interface Document {
 }
 
 export interface WecomConfig {
-  botId: string;
-  botSecret: string;
+  corpId: string;
+  corpSecret: string;
   webhookKey?: string;
   defaultDocid?: string;
 }

@@ -15,20 +15,20 @@ import {
 const WECOM_API_BASE = 'https://qyapi.weixin.qq.com/cgi-bin';
 
 export class SmartsheetAPI {
-  private botId: string;
-  private botSecret: string;
+  private corpId: string;
+  private corpSecret: string;
   private accessToken: string | null = null;
   private tokenExpireTime: number = 0;
   private client: AxiosInstance;
 
-  constructor(botId: string, botSecret: string) {
-    this.botId = botId;
-    this.botSecret = botSecret;
+  constructor(corpId: string, corpSecret: string) {
+    this.corpId = corpId;
+    this.corpSecret = corpSecret;
     this.client = axios.create({
       baseURL: WECOM_API_BASE,
       timeout: 30000,
     });
-  }
+}
 
   private async getAccessToken(): Promise<string> {
     if (this.accessToken && Date.now() < this.tokenExpireTime - 300000) {
@@ -38,8 +38,8 @@ export class SmartsheetAPI {
     try {
       const response = await this.client.get('/gettoken', {
         params: {
-          corpid: this.botId,
-          corpsecret: this.botSecret,
+          corpid: this.corpId,
+          corpsecret: this.corpSecret,
         },
       });
 

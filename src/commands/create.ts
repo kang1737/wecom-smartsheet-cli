@@ -26,7 +26,7 @@ export async function createCommand(name: string, options: CreateOptions): Promi
     process.exit(1);
   }
 
-  const api = new SmartsheetAPI(config.botId, config.botSecret);
+  const api = new SmartsheetAPI(config.corpId, config.corpSecret);
   let fields: FieldDefinition[] = [];
 
   if (options.interactive) {

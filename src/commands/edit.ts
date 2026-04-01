@@ -33,7 +33,7 @@ export async function editCommand(docid: string | undefined, options: EditOption
     process.exit(1);
   }
 
-  const api = new SmartsheetAPI(config.botId, config.botSecret);
+  const api = new SmartsheetAPI(config.corpId, config.corpSecret);
   const spinner = ora('正在处理...').start();
 
   try {
